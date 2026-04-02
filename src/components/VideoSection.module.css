@@ -1,0 +1,261 @@
+/* src/components/VideoSection.module.css */
+
+.section {
+  padding: 6rem 0;
+  background: linear-gradient(rgba(248, 250, 252, 0.15), rgba(248, 250, 252, 0.45)), url('/DLH%204.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; 
+  border-top: none; 
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+/* ========================================================
+   KOTAK BINGKAI PUTIH 
+======================================================== */
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 2.5rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  border: 1px solid #cbd5e1;
+  transition: all 0.3s ease;
+}
+
+/* CONTAINER HEADER */
+.headerContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+  gap: 15px;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 1.5rem;
+}
+
+.sectionHeader {
+  display: flex; 
+  align-items: center; 
+  gap: 1rem;
+}
+
+.pill {
+  background: #dc2626; 
+  color: white; 
+  padding: 6px 14px; 
+  border-radius: 6px; 
+  font-weight: 800; 
+  font-size: 0.8rem; 
+  letter-spacing: 1px;
+}
+
+.sectionHeader h2 { 
+  font-size: 1.8rem; 
+  font-weight: 800;
+  color: #0f172a; 
+  margin: 0; 
+}
+
+/* TOMBOL LIHAT SEMUA VIDEO */
+.seeAllBtn {
+  display: inline-block;
+  padding: 8px 20px;
+  background-color: #f1f5f9;
+  color: #0b7a51; 
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.seeAllBtn:hover {
+  background-color: #0b7a51;
+  color: #ffffff; 
+  border-color: #0b7a51;
+  transform: translateY(-2px);
+}
+
+/* LAYOUT UTAMA */
+.layout {
+  display: grid;
+  grid-template-columns: 2.5fr 1fr; 
+  gap: 2rem;
+}
+
+.playerWrapper {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; 
+  background: black;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15); 
+}
+
+.iframe {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+}
+
+.metaData { margin-top: 1.5rem; }
+
+.mainTitle {
+  font-size: 1.4rem; font-weight: 800; 
+  color: #0f172a; 
+  margin-bottom: 0.5rem; line-height: 1.4;
+}
+
+.sideColumn {
+  display: flex; flex-direction: column;
+}
+
+.listHeader {
+  font-size: 1.1rem; font-weight: 800; 
+  color: #1e293b; 
+  margin-bottom: 1rem;
+}
+
+.listWrapper {
+  display: flex; flex-direction: column; 
+  gap: 12px; 
+}
+
+/* KARTU VIDEO LAINNYA */
+.videoItem {
+  display: flex; gap: 12px;
+  cursor: pointer;
+  padding: 10px; 
+  border-radius: 12px; 
+  background: #f8fafc; 
+  border: 1px solid #e2e8f0; 
+  transition: all 0.3s ease;
+}
+
+.videoItem:hover { 
+  background: #f1f5f9; 
+  border-color: #cbd5e1; 
+  transform: translateY(-2px); 
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); 
+}
+
+.activeItem { 
+  background: #ecfdf5; 
+  border: 1px solid #10b981; 
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.1);
+}
+
+.thumbWrapper {
+  position: relative;
+  width: 150px; 
+  height: 90px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #e2e8f0;
+}
+
+.playOverlay {
+  position: absolute; inset: 0; background: rgba(0,0,0,0.4);
+  display: flex; align-items: center; justify-content: center;
+  color: white; opacity: 0; transition: 0.2s;
+}
+.videoItem:hover .playOverlay { opacity: 1; }
+
+.itemInfo {
+  display: flex; flex-direction: column; justify-content: center; gap: 4px;
+}
+
+/* PERBAIKAN WARNING: Menambahkan line-clamp standar */
+.itemTitle {
+  font-size: 0.95rem; font-weight: 700; 
+  color: #1e293b; 
+  margin: 0; line-height: 1.4;
+  display: -webkit-box; 
+  -webkit-line-clamp: 2; 
+  line-clamp: 2; /* Menghilangkan warning kuning */
+  -webkit-box-orient: vertical; 
+  overflow: hidden;
+}
+
+/* =========================================
+   RESPONSIVE MOBILE (VIDEO SECTION)
+========================================= */
+@media (max-width: 1024px) {
+  .layout { grid-template-columns: 1fr; }
+  .sideColumn { margin-top: 1rem; }
+  .thumbWrapper { width: 160px; height: 90px; }
+  .card { padding: 1.5rem; }
+}
+
+@media (max-width: 768px) {
+  .section { padding: 4rem 0; }
+  .headerContainer { flex-direction: column; align-items: flex-start; gap: 10px; margin-bottom: 1.5rem; padding-bottom: 1rem;}
+  .sectionHeader h2 { font-size: 1.5rem; }
+  .mainTitle { font-size: 1.2rem; }
+  .card { padding: 1rem; border-radius: 12px; }
+}
+
+@media (max-width: 600px) {
+  .videoItem { flex-direction: column; }
+  .thumbWrapper { width: 100%; height: auto; aspect-ratio: 16/9; } /* Memaksa rasio video 16:9 agar tidak melar */
+}
+
+/* =========================================================
+   PERBAIKAN DARK MODE (TULISAN JELAS, BACKGROUND GELAP)
+========================================================= */
+
+/* Background section (hutan) saat malam hari */
+:global([data-theme='dark']) .section {
+  background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.9)), url('/DLH%204.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* Bingkai Kotak Utama */
+:global([data-theme='dark']) .card {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5) !important;
+}
+
+/* MEMAKSA SEMUA TULISAN MENJADI PUTIH/TERANG */
+:global([data-theme='dark']) .sectionHeader h2,
+:global([data-theme='dark']) .mainTitle,
+:global([data-theme='dark']) .listHeader,
+:global([data-theme='dark']) .itemTitle {
+  color: #f1f5f9 !important;
+}
+
+/* Garis pembatas header */
+:global([data-theme='dark']) .headerContainer {
+  border-bottom-color: #334155 !important;
+}
+
+/* Tombol Lihat Semua Video */
+:global([data-theme='dark']) .seeAllBtn {
+  background-color: #334155 !important;
+  color: #f1f5f9 !important;
+  border-color: #475569 !important;
+}
+:global([data-theme='dark']) .seeAllBtn:hover {
+  background-color: #0b7a51 !important;
+  border-color: #0b7a51 !important;
+}
+
+/* Kartu Video Kecil di Sebelah Kanan */
+:global([data-theme='dark']) .videoItem {
+  background-color: #0f172a !important;
+  border-color: #334155 !important;
+}
+:global([data-theme='dark']) .videoItem:hover {
+  background-color: #1e293b !important;
+  border-color: #475569 !important;
+}
+:global([data-theme='dark']) .activeItem {
+  background-color: rgba(16, 185, 129, 0.1) !important; 
+  border-color: #10b981 !important; 
+}

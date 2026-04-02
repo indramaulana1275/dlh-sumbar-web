@@ -1,0 +1,66 @@
+.wrapper {
+  position: relative;
+  margin-top: -60px; /* Menumpuk sedikit ke atas Hero di Laptop */
+  z-index: 20;
+  margin-bottom: 4rem;
+}
+
+.panel {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+  padding: 2.5rem;
+  border-top: 5px solid var(--accent-orange);
+}
+
+.header { text-align: center; margin-bottom: 2rem; }
+.header h3 { font-size: 1.5rem; color: var(--text-dark); font-weight: 800; }
+.divider { width: 50px; height: 4px; background: var(--accent-orange); margin: 8px auto 0; border-radius: 10px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1.5rem;
+  justify-items: center;
+}
+
+.item {
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center; width: 100%;
+  padding: 1rem; border-radius: 12px;
+  transition: 0.3s; border: 1px solid transparent;
+}
+.item:hover { background: #fff7ed; transform: translateY(-5px); border-color: #ffedd5; }
+
+.iconBox {
+  width: 60px; height: 60px;
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  color: white; font-size: 1.8rem;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 16px; margin-bottom: 1rem;
+  box-shadow: 0 8px 20px rgba(249, 115, 22, 0.25);
+  transition: 0.3s;
+}
+.item:hover .iconBox { transform: scale(1.1) rotate(5deg); }
+.label { font-weight: 700; color: #374151; font-size: 0.95rem; }
+
+/* =========================================
+   RESPONSIVE MOBILE (QUICKLINKS)
+========================================= */
+@media (max-width: 768px) {
+  .wrapper {
+    margin-top: -30px; /* Kurangi tumpukan di HP agar tidak terlalu naik */
+    margin-bottom: 2rem;
+    padding: 0 15px; /* Tambah padding agar kotak tidak mentok ke layar */
+  }
+  .panel { padding: 1.5rem 1rem; border-radius: 12px; }
+  .header h3 { font-size: 1.2rem; }
+  
+  .grid {
+    grid-template-columns: repeat(2, 1fr); /* Paksa 2 kolom di HP */
+    gap: 0.5rem; /* Kurangi jarak antar menu */
+  }
+  .item { padding: 0.8rem 0.5rem; }
+  .iconBox { width: 45px; height: 45px; font-size: 1.3rem; margin-bottom: 0.5rem; border-radius: 12px; }
+  .label { font-size: 0.75rem; }
+}

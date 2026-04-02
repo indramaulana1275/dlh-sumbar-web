@@ -1,0 +1,238 @@
+/* src/components/NewsSection.module.css */
+
+.section { 
+  padding: 5rem 0; 
+  background: var(--background); 
+  transition: background 0.3s ease;
+  font-family: 'Inter', sans-serif;
+}
+
+/* 1. CONTAINER DIPERLEBAR */
+.container {
+  max-width: 1350px; 
+  margin: 0 auto;
+  padding: 0 5%;
+}
+
+.header { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  margin-bottom: 2.5rem; 
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.header h2 { 
+  font-size: 2.5rem; 
+  color: var(--heading-color); 
+  font-weight: 800; 
+  margin: 0;
+}
+
+.highlight {
+  color: var(--primary-green); 
+}
+
+.seeAll { 
+  background-color: var(--primary-green);
+  color: #ffffff; 
+  padding: 0.75rem 1.8rem;
+  border-radius: 50px; 
+  font-weight: 700; 
+  font-size: 0.95rem; 
+  display: inline-flex; 
+  align-items: center; 
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.seeAll:hover { 
+  background-color: var(--accent-orange); 
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* 2. GRID KIRI DIBUAT JAUH LEBIH LEBAR (MEMANJANG) */
+.grid { 
+  display: grid; 
+  grid-template-columns: 1.8fr 1fr; 
+  gap: 3rem; 
+}
+
+/* --- MAIN CARD (BERITA UTAMA KIRI) --- */
+.mainCard { 
+  background: var(--card-bg); 
+  border-radius: 20px; 
+  overflow: hidden; 
+  box-shadow: var(--shadow-md); 
+  transition: all 0.3s ease;
+  border: 1px solid var(--card-border); 
+  display: flex; 
+  flex-direction: column;
+}
+
+.mainCard:hover { 
+  transform: translateY(-5px); 
+  border-color: var(--primary-green);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* 3. TINGGI GAMBAR DISESUAIKAN AGAR PROPORSIONAL */
+.mainImage { 
+  position: relative; 
+  height: 450px; 
+  width: 100%; 
+  overflow: hidden; 
+}
+
+.mainImage img { transition: transform 0.6s ease; }
+.mainCard:hover .mainImage img { transform: scale(1.05); }
+
+.badge { 
+  position: absolute; top: 1.5rem; left: 1.5rem; 
+  background: var(--primary-green); 
+  color: white; 
+  padding: 6px 16px; border-radius: 8px; 
+  font-size: 0.85rem; font-weight: 800; letter-spacing: 0.5px;
+  z-index: 2;
+}
+
+.mainContent { 
+  padding: 2.5rem; 
+  display: flex; flex-direction: column; flex-grow: 1;
+}
+
+.date { 
+  color: var(--text-muted); 
+  font-size: 0.9rem; font-weight: 600; 
+  margin-bottom: 0.5rem; display: block; 
+}
+
+.mainContent h3 { 
+  font-size: 2rem; 
+  margin: 0 0 1rem 0; 
+  line-height: 1.3; font-weight: 800;
+}
+
+.mainContent h3 a {
+  color: var(--heading-color); 
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.mainContent h3 a:hover {
+  color: var(--primary-green);
+}
+
+.mainContent p { 
+  color: var(--text-muted); 
+  line-height: 1.7; font-size: 1.05rem; 
+  margin-bottom: 2rem;
+}
+
+.readMore { 
+  margin-top: auto; 
+  color: var(--primary-green); font-weight: 800; 
+  text-decoration: none; border-bottom: 2px solid transparent; 
+  width: fit-content; transition: 0.3s;
+}
+
+.readMore:hover { 
+  border-bottom-color: var(--accent-orange); 
+  color: var(--accent-orange); 
+}
+
+/* --- SIDE LIST (LIST KANAN KECIL) --- */
+.sideList { display: flex; flex-direction: column; gap: 1.5rem; }
+
+.sideItem { 
+  display: flex; gap: 1.2rem; 
+  background: var(--card-bg); 
+  padding: 1.2rem; 
+  border-radius: 16px; 
+  box-shadow: var(--shadow-sm); 
+  transition: all 0.3s ease; 
+  border: 1px solid var(--card-border); 
+  text-decoration: none; align-items: center;
+}
+
+.sideItem:hover { 
+  transform: translateX(8px); 
+  border-color: var(--primary-green); 
+  background: var(--hover-bg);
+}
+
+/* 4. GAMBAR LIST KANAN DIBESARKAN SEDIKIT UNTUK MENGIMBANGI KIRI */
+.sideImage { 
+  position: relative; 
+  width: 150px; 
+  min-width: 150px; 
+  height: 110px; 
+  flex-shrink: 0; border-radius: 10px; overflow: hidden; 
+}
+
+.sideContent { display: flex; flex-direction: column; justify-content: center; }
+
+.dateSmall { 
+  font-size: 0.75rem; color: var(--text-muted); 
+  font-weight: 600; text-transform: uppercase; margin-bottom: 6px;
+  display: flex; align-items: center; gap: 4px;
+}
+
+.dateSmall::before {
+  content: "📅"; 
+  font-size: 0.8rem;
+}
+
+.sideContent h4 { 
+  font-size: 1.15rem; 
+  color: var(--heading-color); 
+  margin: 0; line-height: 1.4; font-weight: 700;
+  transition: color 0.3s ease;
+}
+
+.sideItem:hover .sideContent h4 {
+  color: var(--primary-green);
+}
+
+/* =========================================
+   RESPONSIVE MOBILE (BERITA TERBARU)
+========================================= */
+@media (max-width: 1024px) { 
+  .grid { grid-template-columns: 1fr; gap: 2.5rem;} 
+  .mainImage { height: 350px; }
+}
+
+@media (max-width: 768px) {
+  .section { padding: 4rem 0; }
+  .header { flex-direction: column; align-items: flex-start; gap: 1rem;}
+  .header h2 { font-size: 1.8rem; }
+  
+  .mainCard { border-radius: 16px; }
+  .mainImage { height: 220px; }
+  .badge { top: 1rem; left: 1rem; font-size: 0.75rem; padding: 4px 12px;}
+  .mainContent { padding: 1.5rem; }
+  .mainContent h3 { font-size: 1.3rem; margin-bottom: 0.8rem;}
+  
+  /* PERBAIKAN WARNING: Menambahkan line-clamp standar */
+  .mainContent p { 
+    font-size: 0.9rem; 
+    margin-bottom: 1.5rem; 
+    display: -webkit-box; 
+    -webkit-line-clamp: 3; 
+    line-clamp: 3; /* Menghilangkan warning kuning */
+    -webkit-box-orient: vertical; 
+    overflow: hidden; 
+  } 
+  
+  .sideList { gap: 1rem; }
+  .sideItem { flex-direction: row; align-items: center; padding: 1rem; border-radius: 12px; gap: 1rem;} 
+  .sideImage { width: 100px; min-width: 100px; height: 90px; }
+  .sideContent h4 { font-size: 0.95rem; }
+}
+
+@media (max-width: 480px) {
+  .sideItem { flex-direction: column; align-items: stretch; gap: 0.8rem; }
+  .sideImage { width: 100%; min-width: 100%; height: 160px; }
+}

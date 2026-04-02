@@ -1,0 +1,105 @@
+.statsSection {
+  /* Background Hijau Gelap DLH */
+  background-color: var(--primary-green, #064e3b);
+  padding: 5rem 2rem;
+  color: white;
+  text-align: center;
+  position: relative;
+}
+
+/* --- JUDUL SECTION --- */
+.headerContainer {
+  margin-bottom: 4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #fbbf24; /* Kuning Emas */
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+/* Garis bawah kecil di bawah judul */
+.underline {
+  width: 80px;
+  height: 4px;
+  background-color: white;
+  margin-top: 10px;
+  border-radius: 2px;
+}
+
+/* --- GRID CONTAINER --- */
+.container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.statItem {
+  flex: 1;
+  min-width: 220px;
+  padding: 1.5rem;
+  border-radius: 16px;
+  transition: transform 0.3s ease;
+  
+  /* Efek glassmorphism tipis */
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.statItem:hover {
+  transform: translateY(-10px);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* --- IKON BESAR --- */
+.iconWrapper {
+  font-size: 3.5rem; /* Ukuran Ikon Besar */
+  margin-bottom: 1rem;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+  transition: transform 0.3s;
+}
+
+.statItem:hover .iconWrapper {
+  transform: scale(1.2); /* Membesar saat hover */
+}
+
+/* --- ANGKA --- */
+.statValue {
+  font-size: 3rem;
+  font-weight: 800;
+  margin: 0.5rem 0;
+  color: white;
+}
+
+/* --- LABEL --- */
+.statLabel {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   RESPONSIVE MOBILE (STATS)
+========================================= */
+@media (max-width: 768px) {
+  .statsSection { padding: 4rem 1.5rem; }
+  .headerContainer { margin-bottom: 3rem; }
+  .title { font-size: 1.5rem; letter-spacing: 1px;}
+  .container { gap: 1.5rem; }
+  .statItem { padding: 1.2rem; min-width: 140px; } /* Agak dikecilkan agar bisa 2 kolom atau rapi */
+  .statValue { font-size: 2.2rem; margin: 0.2rem 0;}
+  .iconWrapper { font-size: 2.5rem; margin-bottom: 0.5rem;}
+  .statLabel { font-size: 0.85rem; }
+}

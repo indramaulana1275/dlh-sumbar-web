@@ -1,0 +1,274 @@
+.section {
+  padding: 5rem 0;
+  background-color: var(--background, #e2e8f0); 
+  border-top: 1px solid var(--card-border, #cbd5e1);
+}
+
+:global([data-theme='dark']) .section {
+  background-color: #0f172a; 
+}
+
+/* --- PERBAIKAN UKURAN CONTAINER --- */
+.container {
+  max-width: 1280px; 
+  margin: 0 auto;
+  padding: 0 2rem; 
+  width: 100%;
+}
+
+/* --- PERBAIKAN HEADER (JUDUL) --- */
+.sectionHeader {
+  text-align: left; 
+  margin-bottom: 3rem;
+}
+.sectionHeader h2 {
+  font-size: 2.5rem; 
+  font-weight: 800; 
+  color: var(--heading-color, #1e293b); 
+  margin-bottom: 0.5rem;
+}
+:global([data-theme='dark']) .sectionHeader h2 { color: #f8fafc; }
+
+.sectionHeader p { 
+  color: var(--text-muted, #64748b); 
+  font-size: 1.1rem; 
+}
+:global([data-theme='dark']) .sectionHeader p { color: #94a3b8; }
+
+
+/* BINGKAI UTAMA IG */
+.igContainer {
+  background: #ffffff; 
+  border: 1px solid #dbdbdb; 
+  border-radius: 12px;
+  padding: 3rem 0 0 0; 
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Dark Mode untuk Kotak IG */
+:global([data-theme='dark']) .igContainer {
+  background: #000000;
+  border: 1px solid #262626;
+  color: #f5f5f5;
+}
+
+/* --- 1. HEADER PROFIL --- */
+.igProfileHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 4rem;
+  padding: 0 4rem;
+  margin-bottom: 3rem;
+}
+
+.profilePicWrapper {
+  flex-shrink: 0;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 2px solid #dbdbdb; 
+  padding: 4px;
+  background-color: transparent;
+}
+:global([data-theme='dark']) .profilePicWrapper { border-color: #363636; }
+
+.profilePic {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: white; 
+}
+
+.profileInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  color: #262626; 
+}
+:global([data-theme='dark']) .profileInfo { color: #f5f5f5; }
+
+/* Baris 1: Nama & Follow */
+.topRow {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1.2rem;
+}
+.username {
+  font-size: 1.4rem;
+  font-weight: 500;
+  margin: 0;
+  color: #262626;
+}
+:global([data-theme='dark']) .username { color: #f5f5f5; }
+
+.followBtn {
+  background-color: #0095f6;
+  color: #fff;
+  padding: 7px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: 0.2s;
+}
+.followBtn:hover { background-color: #1877f2; }
+
+/* Baris 2: Stats */
+.statsRow {
+  display: flex;
+  gap: 2.5rem;
+  margin-bottom: 1.2rem;
+  font-size: 1.1rem;
+  color: #262626; 
+}
+:global([data-theme='dark']) .statsRow { color: #f5f5f5; }
+
+.statsRow span {
+  display: flex;
+  gap: 5px;
+}
+.statsRow strong { 
+  font-weight: 600; 
+}
+
+/* Baris 3: Bio */
+.bioRow {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #262626;
+}
+:global([data-theme='dark']) .bioRow { color: #f5f5f5; }
+
+.bioName { font-weight: 600; }
+.bioText { white-space: pre-line; }
+.bioLink {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #00376b; 
+  font-weight: 600;
+  text-decoration: none;
+  margin-top: 5px;
+}
+:global([data-theme='dark']) .bioLink { color: #e0f2fe; }
+
+/* --- 2. HIGHLIGHTS (SOROTAN) --- */
+.highlightsRow {
+  display: flex;
+  gap: 3.5rem;
+  padding: 0 4rem;
+  margin-bottom: 3rem;
+  overflow-x: auto; 
+}
+.highlightsRow::-webkit-scrollbar { display: none; } 
+
+.highlightItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.highlightItem:hover { transform: translateY(-3px); }
+
+.highlightCircle {
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  border: 1px solid #dbdbdb; 
+  padding: 3px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: transparent;
+}
+:global([data-theme='dark']) .highlightCircle { border-color: #363636; }
+
+.highlightInner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: #efefef; 
+}
+:global([data-theme='dark']) .highlightInner { background-color: #262626; }
+
+.highlightText {
+  font-size: 0.85rem;
+  font-weight: 500;
+  max-width: 75px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; 
+  color: #262626; 
+}
+:global([data-theme='dark']) .highlightText { color: #f5f5f5; }
+
+/* --- GARIS PEMISAH --- */
+.divider {
+  width: 100%;
+  height: 1px;
+  background-color: #dbdbdb; 
+}
+:global([data-theme='dark']) .divider { background-color: #262626; }
+
+/* --- 3. WIDGET ELFSIGHT --- */
+.widgetWrapper {
+  width: 100%;
+  min-height: 400px;
+  padding-bottom: 1rem; 
+}
+
+/* =========================================
+   RESPONSIVE MOBILE (INSTAGRAM)
+========================================= */
+@media (max-width: 768px) {
+  .section { padding: 3rem 0; }
+  .container { padding: 0 1rem; }
+  .sectionHeader { text-align: center; margin-bottom: 2rem;} 
+  .sectionHeader h2 { font-size: 1.8rem; }
+  .sectionHeader p { font-size: 0.95rem; }
+  
+  .igContainer { padding: 1.5rem 0 0 0; }
+  .igProfileHeader { 
+    flex-direction: row; /* Ubah ke row agar foto di kiri, stat di kanan */
+    gap: 1.5rem; 
+    padding: 0 1rem; 
+    align-items: center; 
+    text-align: left; 
+  }
+  
+  .profilePicWrapper { width: 85px; height: 85px; border-width: 2px; }
+  
+  /* Susunan Stats baris Instagram asli HP */
+  .profileInfo { flex-direction: column; width: 100%;}
+  .topRow { flex-direction: column; align-items: flex-start; gap: 0.8rem; margin-bottom: 1rem; }
+  .username { font-size: 1.1rem; }
+  .followBtn { padding: 6px 15px; font-size: 0.85rem; width: 100%; text-align: center;}
+  
+  .statsRow { 
+    justify-content: space-between; 
+    gap: 1rem; 
+    font-size: 0.85rem; 
+    margin-bottom: 1rem;
+    width: 100%;
+  }
+  .statsRow span { flex-direction: column; align-items: center; gap: 2px;} /* Angka di atas teks */
+  
+  .bioRow { font-size: 0.9rem; padding: 0 1rem; margin-top: 1rem;}
+  .bioLink { font-size: 0.85rem; }
+  
+  .highlightsRow { gap: 1rem; padding: 0 1rem; margin-top: 2rem; margin-bottom: 1.5rem; }
+  .highlightCircle { width: 65px; height: 65px; }
+  .highlightText { font-size: 0.75rem; max-width: 65px;}
+  
+  .widgetWrapper { min-height: 300px; }
+}

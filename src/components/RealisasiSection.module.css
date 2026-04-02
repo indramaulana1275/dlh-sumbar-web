@@ -1,0 +1,142 @@
+.section {
+  padding: 5rem 0;
+  background-color: var(--background, #f8fafc); 
+  transition: background-color 0.3s ease; 
+}
+
+.container { max-width: 1350px; margin: 0 auto; padding: 0 5%; }
+.header { margin-bottom: 3.5rem; text-align: center; }
+
+.pill {
+  background: var(--primary-green, #16a34a); color: white; padding: 5px 15px;
+  border-radius: 6px; font-weight: 800; font-size: 0.75rem;
+  letter-spacing: 1px; display: inline-block; margin-bottom: 1rem;
+}
+
+/* KELOMPOK JUDUL & DROPDOWN TAHUN */
+.titleWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.header h2 { font-size: 2.3rem; margin: 0; color: var(--heading-color, #1e293b); }
+
+.selectYear {
+  padding: 6px 12px;
+  font-size: 1.4rem;
+  font-weight: 800;
+  border-radius: 8px;
+  border: 2px solid #cbd5e1;
+  cursor: pointer;
+  background-color: #ffffff;
+  color: var(--heading-color, #1e293b);
+  outline: none;
+}
+
+.grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 2.5rem; }
+
+/* KARTU KIRI (STATISTIK) */
+.statsCard {
+  background-color: var(--card-bg, #ffffff); padding: 2.5rem;
+  border-radius: var(--card-border-radius, 16px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--card-border, #e2e8f0);
+  display: flex; flex-direction: column; transition: all 0.3s ease;
+}
+
+.statItem { margin-bottom: 1.8rem; }
+.statItem span { display: block; font-size: 0.9rem; color: var(--text-muted, #64748b); margin-bottom: 10px; font-weight: 600; }
+.barContainer { height: 12px; background: #f1f5f9; border-radius: 10px; overflow: hidden; margin-bottom: 8px; border: 1px solid #e2e8f0; }
+.barFill { height: 100%; transition: width 1.5s ease; }
+.percentText { font-size: 1.1rem; color: var(--heading-color, #1e293b); font-weight: 800; }
+
+.paguBox { margin-top: 1rem; padding-top: 1.5rem; border-top: 1px dashed var(--card-border, #cbd5e1); }
+.paguBox p { font-size: 0.85rem; color: var(--text-muted, #64748b); margin-bottom: 5px; }
+.paguBox h3 { color: var(--primary-green, #16a34a); font-size: 1.5rem; font-weight: 800; }
+
+/* GRAFIK PIE/DONUT 3D MATERIAL CLAY */
+.pieChartWrapper { margin-top: 2rem; display: flex; justify-content: center; align-items: center; padding: 2rem 0; }
+.pieChart {
+  width: 200px; height: 200px; border-radius: 50%;
+  background: conic-gradient(#10b981 0% var(--percent), #94a3b8 var(--percent) 100%);
+  display: flex; align-items: center; justify-content: center; position: relative;
+  box-shadow: inset 4px 4px 10px rgba(0,0,0,0.15), inset -4px -4px 10px rgba(255,255,255,0.2), 0 10px 20px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.pieChart:hover {
+  transform: translateY(-5px); 
+  box-shadow: inset 4px 4px 10px rgba(0,0,0,0.15), inset -4px -4px 10px rgba(255,255,255,0.2), 0 15px 30px rgba(0,0,0,0.2);
+}
+.pieChart::before {
+  content: ""; position: absolute; width: 130px; height: 130px;
+  background: #ffffff; border-radius: 50%;
+  box-shadow: inset 4px 4px 8px rgba(0,0,0,0.1), inset -4px -4px 8px rgba(255,255,255,0.8);
+  z-index: 1; transition: background-color 0.3s ease;
+}
+.pieLabelBox { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; z-index: 2; background: transparent; padding: 0; border: none; box-shadow: none; }
+.piePercent { font-size: 1.8rem; font-weight: 900; color: #0f172a; line-height: 1; margin-bottom: 2px; }
+.pieText { font-size: 0.7rem; font-weight: 800; color: #64748b; letter-spacing: 0.5px; }
+
+/* TABEL DENGAN BINGKAI KOTAK TEGAS */
+.tableWrapper {
+  background-color: var(--card-bg, #ffffff); padding: 2rem;
+  border-radius: var(--card-border-radius, 16px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--card-border, #e2e8f0);
+  transition: all 0.3s ease; overflow-x: auto;
+}
+.gridTable { width: 100%; border-collapse: collapse; border: 2px solid var(--card-border, #e2e8f0); }
+.gridTable th { background-color: #f8fafc; color: var(--heading-color, #1e293b); font-size: 0.85rem; font-weight: 800; padding: 1.2rem 1rem; text-align: left; border: 1px solid var(--card-border, #e2e8f0); }
+.gridTable td { padding: 1.1rem 1rem; font-size: 1rem; color: var(--foreground, #334155); border: 1px solid var(--card-border, #e2e8f0); }
+.gridTable tbody tr:nth-child(even) { background-color: #f9fafb; }
+
+.boldCell { font-weight: 700; color: var(--text-muted, #64748b); }
+.positive { color: #16a34a; font-weight: 800; }
+.negative { color: #dc2626; font-weight: 800; }
+.footerNote { margin-top: 2rem; font-size: 0.85rem; color: var(--text-muted, #64748b); text-align: center; font-weight: 500; }
+
+/* =========================================
+   RESPONSIVE MOBILE (REALISASI)
+========================================= */
+@media (max-width: 1024px) {
+  .grid { grid-template-columns: 1fr; gap: 2rem;}
+}
+@media (max-width: 768px) {
+  .section { padding: 4rem 0; }
+  
+  /* PERBAIKAN: Judul & Kotak Tahun disusun ke bawah agar rapi */
+  .titleWrapper { 
+    flex-direction: column; 
+    gap: 10px; 
+    margin-bottom: 15px; 
+  }
+  .header h2 { font-size: 1.6rem; text-align: center;}
+  .selectYear { font-size: 1.1rem; padding: 6px 16px; width: auto; min-width: 140px; text-align: center; }
+  
+  .statsCard { padding: 1.5rem; border-radius: 12px; }
+  .tableWrapper { padding: 1rem; border-radius: 12px;}
+  .gridTable th, .gridTable td { padding: 10px; font-size: 0.85rem; white-space: nowrap; } 
+  .pieChart { width: 150px; height: 150px; }
+  .pieChart::before { width: 100px; height: 100px; }
+  .piePercent { font-size: 1.5rem; }
+}
+
+/* =========================================================
+   TAMBAHAN KHUSUS DARK MODE
+========================================================= */
+:global([data-theme='dark']) .statsCard, :global([data-theme='dark']) .tableWrapper { background-color: #1e293b; border-color: #334155; box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+:global([data-theme='dark']) .header h2, :global([data-theme='dark']) .percentText, :global([data-theme='dark']) .piePercent, :global([data-theme='dark']) .gridTable td { color: #f1f5f9 !important; }
+:global([data-theme='dark']) .positive, :global([data-theme='dark']) .paguBox h3 { color: #34d399 !important; }
+:global([data-theme='dark']) .negative { color: #f87171 !important; }
+:global([data-theme='dark']) .header p, :global([data-theme='dark']) .statItem span, :global([data-theme='dark']) .paguBox p, :global([data-theme='dark']) .pieText, :global([data-theme='dark']) .footerNote, :global([data-theme='dark']) .boldCell { color: #94a3b8 !important; }
+:global([data-theme='dark']) .gridTable, :global([data-theme='dark']) .gridTable th, :global([data-theme='dark']) .gridTable td { border-color: #334155; }
+:global([data-theme='dark']) .gridTable th { background-color: #0f172a; color: #f1f5f9; }
+:global([data-theme='dark']) .gridTable tbody tr:nth-child(even) { background-color: #0f172a; }
+:global([data-theme='dark']) .gridTable tbody tr:nth-child(odd) { background-color: #1e293b; }
+:global([data-theme='dark']) .pieChart::before { background-color: #1e293b; box-shadow: inset 4px 4px 8px rgba(0,0,0,0.3), inset -4px -4px 8px rgba(255,255,255,0.05); }
+:global([data-theme='dark']) .barContainer { background-color: #334155; border-color: #475569; }
+:global([data-theme='dark']) select { background-color: #1e293b !important; color: #f1f5f9 !important; border-color: #475569 !important; }

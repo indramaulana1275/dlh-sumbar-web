@@ -1,0 +1,38 @@
+/* src/components/RootAnimation.module.css */
+
+.containerBase {
+  position: fixed; bottom: 0; width: 220px; height: 280px; 
+  z-index: 50; pointer-events: none; overflow: visible;
+  opacity: 0.6; filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.1)); transition: opacity 0.5s ease;
+}
+
+.positionLeft { left: 0; }
+.positionRight { right: 0; transform: scaleX(-1); }
+.containerBase:hover { opacity: 0.9; }
+
+/* Di HP, sembunyikan atau perkecil lagi */
+@media (max-width: 768px) {
+  .containerBase {
+    width: 120px;
+    height: 150px;
+    opacity: 0.4; 
+  }
+}
+
+.particle { fill: #86efac; opacity: 0; }
+.animFloatSlow { animation: floatUp 8s ease-in-out infinite; }
+.animFloatFast { animation: floatUp 12s ease-in-out 2s infinite; }
+.animFloatMedium { animation: floatUp 10s ease-in-out 1s infinite; }
+
+@keyframes floatUp { 0% { transform: translateY(0) scale(0.5); opacity: 0; } 20% { opacity: 0.6; } 80% { opacity: 0.6; } 100% { transform: translateY(-100px) scale(1); opacity: 0; } }
+
+.grassBase { transform-origin: bottom center; transform-box: fill-box; }
+.colorDark { fill: #14532d; } .colorMid { fill: #15803d; } .colorLight { fill: #22c55e; }
+
+.swayHeavy { animation: windSway 5s ease-in-out infinite alternate; }
+.swayMedium { animation: windSway 3s ease-in-out infinite alternate-reverse; }
+.swayLight { animation: windSway 2s ease-in-out infinite alternate; }
+
+.delay1 { animation-delay: 0s; } .delay2 { animation-delay: 1.5s; } .delay3 { animation-delay: 2.5s; }
+
+@keyframes windSway { 0% { transform: rotate(3deg); } 100% { transform: rotate(-3deg); } }

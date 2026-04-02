@@ -1,0 +1,77 @@
+/* Container Utama melayang di kanan */
+.sidebarWrapper {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+/* Tab Putih dengan Tulisan Hijau */
+.tabTitle {
+  background-color: #ffffff; 
+  color: #00b853; 
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  padding: 15px 8px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  border-radius: 0 10px 0 0; 
+  box-shadow: -2px 2px 10px rgba(0,0,0,0.1);
+  margin-bottom: 5px;
+  text-align: center;
+}
+
+/* Kotak Ikon di bawah Tab */
+.iconContainer {
+  background-color: #ffffff;
+  padding: 15px 12px;
+  border-radius: 15px 0 0 15px;
+  box-shadow: -4px 4px 15px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Lingkaran Ikon Medsos */
+.iconBox {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-decoration: none;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.iconBox:hover {
+  transform: scale(1.15) translateX(-5px);
+}
+
+/* Warna Medsos masing-masing */
+.x { background-color: #000000; }
+.fb { background-color: #1877f2; }
+.ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+.yt { background-color: #ff0000; }
+.tiktok { background-color: #000000; }
+
+/* =========================================
+   RESPONSIVE MOBILE (SOCIAL SIDEBAR)
+========================================= */
+@media (max-width: 768px) {
+  .sidebarWrapper {
+    top: 40%; /* Dinaikkan agar tidak tumpang tindih dengan FloatingButton / BackToTop */
+  }
+  .iconContainer {
+    padding: 10px 8px; /* Diperkecil paddingnya */
+    gap: 10px;
+  }
+  .iconBox { width: 32px; height: 32px; font-size: 0.9rem;}
+  .tabTitle { font-size: 0.65rem; padding: 10px 5px; letter-spacing: 1px;}
+}

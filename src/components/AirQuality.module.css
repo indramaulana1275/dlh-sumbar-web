@@ -1,0 +1,97 @@
+/* --- LATAR BELAKANG UTAMA --- */
+.section {
+  padding: 5rem 0;
+  background-color: #0b7a51; 
+  background-image: none; 
+  color: white;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.section::before {
+  content: "";
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+  opacity: 0.3; pointer-events: none;
+}
+
+:global([data-theme='dark']) .section { background-color: #064e3b; }
+
+.container { max-width: 100%; margin: 0 auto; padding: 0; }
+.title { font-size: 2.2rem; font-weight: 800; margin-bottom: 0.5rem; color: white; text-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+.subtitle { color: rgba(255,255,255,0.9); margin-bottom: 3rem; font-size: 1rem; }
+
+/* --- SLIDER CONTAINER --- */
+.sliderContainer {
+  position: relative; max-width: 1400px; margin: 0 auto;
+  padding: 0 20px; display: flex; align-items: center; justify-content: center;
+}
+
+.marqueeWrapper {
+  width: 100%; overflow-x: auto; scroll-behavior: smooth; position: relative;
+  mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+  padding: 1rem 0; scrollbar-width: none; -ms-overflow-style: none; 
+}
+.marqueeWrapper::-webkit-scrollbar { display: none; }
+
+.marqueeTrack {
+  display: flex; gap: 2rem; width: max-content;
+  animation: scrollLeft 60s linear infinite; 
+}
+.marqueeWrapper:hover .marqueeTrack { animation-play-state: paused; }
+
+@keyframes scrollLeft { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+/* --- TOMBOL NAVIGASI (PANAH) --- */
+.navButton {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 20;
+  width: 50px; height: 50px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(5px);
+  border: 2px solid rgba(255, 255, 255, 0.3); color: white;
+  font-size: 1.5rem; cursor: pointer; transition: all 0.3s ease;
+  display: flex; align-items: center; justify-content: center;
+}
+.navButton:hover { background: white; color: #0b7a51; transform: translateY(-50%) scale(1.1); box-shadow: 0 0 15px rgba(255,255,255,0.4); }
+.prevButton { left: 20px; } .nextButton { right: 20px; }
+
+/* --- STYLING KARTU --- */
+.card {
+  background: var(--card-bg, #ffffff); backdrop-filter: blur(10px);
+  min-width: 220px; padding: 2rem 1.5rem; border-radius: 20px;
+  border: 1px solid var(--card-border, rgba(0,0,0,0.1));
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border-top-width: 5px; border-top-style: solid;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.card:hover { transform: translateY(-10px) scale(1.05); z-index: 10; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3); }
+
+.cityName { color: var(--heading-color, #1f2937); font-size: 1.1rem; font-weight: 700; margin: 0 0 1.5rem 0; white-space: nowrap; }
+:global([data-theme='dark']) .cityName { color: #f1f5f9; }
+
+.valueCircle {
+  width: 90px; height: 90px; border-radius: 50%; border: 6px solid; 
+  background: var(--background, #f8fafc); display: flex; align-items: center; justify-content: center;
+  font-size: 2.2rem; font-weight: 800; margin-bottom: 1.5rem; box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+}
+:global([data-theme='dark']) .valueCircle { background: #0f172a; }
+
+.badge { color: white; padding: 6px 20px; border-radius: 50px; font-weight: bold; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+
+/* =========================================
+   RESPONSIVE MOBILE (AIR QUALITY)
+========================================= */
+@media (max-width: 768px) {
+  .section { padding: 3rem 0; }
+  .title { font-size: 1.6rem; padding: 0 15px;}
+  .subtitle { font-size: 0.9rem; padding: 0 15px; margin-bottom: 1.5rem;}
+  .navButton { display: none; } /* Sembunyikan panah agar bisa di swipe jari */
+  .sliderContainer { padding: 0; }
+  .marqueeTrack { gap: 1rem; }
+  .card { min-width: 180px; padding: 1.5rem 1rem; border-radius: 16px;}
+  .valueCircle { width: 70px; height: 70px; font-size: 1.6rem; margin-bottom: 1rem;}
+  .cityName { font-size: 0.9rem; margin-bottom: 1rem;}
+  .badge { font-size: 0.75rem; padding: 4px 15px;}
+}

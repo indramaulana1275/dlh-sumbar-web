@@ -1,0 +1,25 @@
+.floatBtn {
+  position: fixed;
+  bottom: 30px; right: 30px;
+  background-color: #25D366; 
+  color: white; display: flex; align-items: center; gap: 10px;
+  padding: 12px 20px; border-radius: 50px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3); z-index: 9999;
+  transition: transform 0.3s, background 0.3s;
+  text-decoration: none; font-weight: bold; font-family: sans-serif;
+  animation: pulse 2s infinite;
+}
+.floatBtn:hover { transform: scale(1.1); background-color: #1ebc57; }
+.text { font-size: 1rem; }
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+  70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+/* RESPONSIVE MOBILE */
+@media (max-width: 768px) {
+  .floatBtn { bottom: 20px; right: 20px; padding: 10px 15px; }
+  .text { font-size: 0.85rem; }
+}

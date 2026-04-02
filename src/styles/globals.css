@@ -1,0 +1,80 @@
+/* src/styles/globals.css */
+
+:root {
+  /* --- MODE TERANG (NATURAL, FRESH & PEKAT) --- */
+  --background: #cbd5e1;       /* Abu-abu pekat (Slate 300) */
+  --foreground: #111827;       /* Hitam pekat agar teks tetap terbaca jelas */
+  
+  /* 2. Kartu & Bingkai */
+  --card-bg: #ffffff;          /* Kotak tetap Putih Murni agar tulisan jelas */
+  --card-border: #9ca3af;      /* Garis pinggir abu pekat */
+  --card-border-radius: 16px;  /* Sudut kotak melengkung */
+  
+  /* Shadow diperkuat sedikit agar kotak putih terlihat melayang */
+  --shadow-sm: 0 4px 6px rgba(0,0,0,0.05);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.12); 
+  
+  /* WARNA IDENTITAS BARU (FRESH GRADIENT & BRIGHT GREEN) */
+  --primary-green: #16a34a; 
+  --accent-orange: #d97706;    
+  
+  /* Variabel Gradient Hijau Muda untuk background penuh */
+  --gradient-green: linear-gradient(135deg, #86efac 0%, #16a34a 100%);
+
+  /* Teks & Interaksi */
+  --text-muted: #4b5563;       /* Teks abu-abu agak pekat menyesuaikan bg baru */
+  --hover-bg: #e2e8f0;         /* Warna saat mouse hover */
+  --heading-color: #030712;    /* Warna khusus Judul (H1-H6) */
+}
+
+[data-theme='dark'] {
+  /* --- MODE GELAP (DARK NIGHT MODE) --- */
+  --background: #0f172a;       /* Biru Gelap Malam */
+  --foreground: #f3f4f6;       /* Putih Tulang */
+  
+  /* Kartu & Elemen UI di Dark Mode */
+  --card-bg: #1e293b;          /* Biru Abu Gelap */
+  --card-border: #334155;      /* Garis pinggir abu terang */
+  --card-border-radius: 16px;  
+  --shadow-sm: 0 4px 6px rgba(0,0,0,0.3);
+  --shadow-md: 0 10px 30px rgba(0,0,0,0.5); 
+  
+  /* Warna Identitas Dark Mode (Cerah) */
+  --primary-green: #34d399;    /* Hijau Neon (Emerald) */
+  --accent-orange: #fbbf24;    /* Kuning Emas */
+  
+  /* Variabel Gradient Dark Mode */
+  --gradient-green: linear-gradient(135deg, #059669 0%, #064e3b 100%);
+
+  /* Teks & Interaksi Dark Mode */
+  --text-muted: #94a3b8;       
+  --hover-bg: #334155;         
+  --heading-color: #f9fafb;    
+}
+
+/* SETUP GLOBAL */
+* { box-sizing: border-box; padding: 0; margin: 0; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--background);
+  color: var(--foreground);
+  transition: background-color 0.3s ease, color 0.3s ease; 
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; transition: 0.3s; }
+button { transition: all 0.3s ease; cursor: pointer; }
+
+.container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; width: 100%; }
+
+/* Override tags */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--heading-color) !important;
+  transition: color 0.3s ease;
+  font-weight: 700;
+}
+
+p, span, li, div {
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}

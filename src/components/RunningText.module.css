@@ -1,0 +1,37 @@
+.container {
+  width: 100%; height: 45px; display: flex; overflow: hidden;
+  position: relative; z-index: 1001; background-color: transparent; border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.label {
+  background-color: #d32f2f; color: white; padding: 0 25px; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 0.85rem; letter-spacing: 1px; z-index: 2; flex-shrink: 0; box-shadow: 4px 0 10px rgba(0,0,0,0.2); 
+}
+
+.marquee {
+  background-color: #064e3b; flex-grow: 1; height: 100%; display: flex;
+  align-items: center; overflow: hidden; position: relative; color: white;
+}
+
+.track {
+  white-space: nowrap; font-size: 0.9rem; font-weight: 500; will-change: transform;
+  animation: scrollText 45s linear infinite; padding-left: 100%; 
+}
+
+.marquee:hover .track { animation-play-state: paused; }
+
+.link { color: white; text-decoration: none; transition: color 0.2s ease; cursor: pointer; }
+.link:hover { color: #fbbf24; text-decoration: underline; }
+.separator { color: #a7f3d0; font-weight: bold; }
+
+@keyframes scrollText { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(-100%, 0, 0); } }
+
+/* =========================================
+   RESPONSIVE MOBILE (RUNNING TEXT)
+========================================= */
+@media (max-width: 768px) {
+  .container { height: 35px; } /* Di HP sedikit dipendekkan */
+  .label { padding: 0 10px; font-size: 0.7rem; }
+  .track { font-size: 0.8rem; animation-duration: 40s; } /* Kecepatan diperlambat sedikit di HP */
+}

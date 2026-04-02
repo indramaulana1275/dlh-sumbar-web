@@ -1,0 +1,335 @@
+/* src/components/IspuSection.module.css */
+
+.section {
+  padding: 5rem 0 6rem 0;
+  background-color: #f1f5f9; 
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* =========================================
+   1. HOLOGRAPHIC GRID & DATA STREAMS
+========================================= */
+.hologramOverlay {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(52, 211, 153, 0.05) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(52, 211, 153, 0.05) 1px, transparent 1px);
+  background-size: 30px 30px;
+  background-position: center;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.dataStreams {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.stream {
+  position: absolute;
+  width: 3px; height: 3px;
+  background-color: #34d399;
+  border-radius: 50%;
+  box-shadow: 0 0 10px 3px rgba(52, 211, 153, 0.5);
+  opacity: 0;
+  animation: streamDown 20s infinite linear;
+}
+
+.stream:nth-child(1) { left: 10%; animation-delay: 0s; }
+.stream:nth-child(2) { left: 40%; animation-delay: 5s; animation-duration: 15s;}
+.stream:nth-child(3) { left: 70%; animation-delay: 2s; }
+.stream:nth-child(4) { left: 90%; animation-delay: 8s; animation-duration: 25s;}
+
+@keyframes streamDown {
+  0% { transform: translateY(-10vh); opacity: 0; }
+  10% { opacity: 0.8; }
+  90% { opacity: 0.8; }
+  100% { transform: translateY(110vh); opacity: 0; }
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 5%;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  z-index: 10;
+}
+
+.animateIn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================
+   2. HEADER & SHIMMER TITLE
+========================================= */
+.shimmerText {
+  font-size: 2.3rem;
+  font-weight: 900;
+  margin-bottom: 5px;
+  letter-spacing: 1px;
+  background: linear-gradient(to right, #00092c 20%, #94a3b8 40%, #00092c 60%, #00092c 80%);
+  background-size: 200% auto;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: shine 4s linear infinite;
+}
+
+@keyframes shine { to { background-position: 200% center; } }
+
+.header p {
+  color: #64748b; font-size: 0.95rem; margin-bottom: 1.5rem;
+  font-weight: 600; letter-spacing: 0.5px;
+}
+
+.statusBanner {
+  padding: 1.2rem 1.5rem; border-radius: 10px;
+  font-weight: 700; font-size: 1.1rem; margin-bottom: 3.5rem;
+  min-height: 60px; display: flex; align-items: center;
+  transition: all 0.5s ease;
+}
+
+.cursor { animation: blink 1s infinite; margin-left: 2px; }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+.gridContent {
+  display: grid; grid-template-columns: 250px 1fr;
+  gap: 3rem; margin-bottom: 4rem; align-items: end; position: relative;
+}
+
+/* =========================================
+   3. LEGEND AREA
+========================================= */
+.legendArea { display: flex; flex-direction: column; gap: 12px; }
+
+.legendBox {
+  width: 100%; padding: 12px; text-align: center;
+  font-weight: 700; font-size: 0.9rem; color: white; 
+  border-radius: 6px; transition: all 0.3s ease;
+  position: relative; z-index: 5;
+}
+
+.inactiveLegend { opacity: 0.4; }
+.inactiveLegend:hover { opacity: 1; transform: translateX(10px); }
+
+.activeLegend {
+  font-weight: 900;
+  transform: scale(1.08) translateX(5px);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+  z-index: 10;
+  animation: pulseNeon 1.5s infinite alternate;
+}
+
+@keyframes pulseNeon {
+  to { box-shadow: 0 0 30px rgba(255, 255, 255, 0.9); }
+}
+
+.legendLabel {
+  text-align: center; font-weight: 800; margin-top: 15px;
+  font-size: 0.95rem; color: #020617; transition: color 0.3s ease; letter-spacing: 1px;
+}
+
+/* =========================================
+   4. TABUNG KACA & CAIRAN GELOMBANG (LIQUID FLUID)
+========================================= */
+.chartArea {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  height: 250px; padding-bottom: 30px; position: relative;
+}
+
+.barItem {
+  display: flex; flex-direction: column; align-items: center; gap: 10px; cursor: pointer;
+}
+
+/* Desain Tabung Kaca (Glass Tube) */
+.glassTube {
+  width: 50px; height: 200px; 
+  background-color: rgba(203, 213, 225, 0.25); 
+  border: 2px solid rgba(255, 255, 255, 0.6); 
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden; 
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.1), 0 5px 15px rgba(0,0,0,0.05);
+  backdrop-filter: blur(4px);
+  transition: all 0.3s ease;
+}
+
+.barItem:hover .glassTube {
+  border-color: #34d399;
+  box-shadow: inset 0 0 15px rgba(52,211,153,0.3), 0 5px 20px rgba(52,211,153,0.4);
+}
+
+/* Cairan di dalam tabung */
+.liquidContainer {
+  position: absolute;
+  bottom: 0; left: 0; width: 100%;
+  transition: height 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border-radius: 0 0 8px 8px; 
+}
+
+/* Efek Ombak Menggunakan Mask SVG Sakti */
+.liquidWave1, .liquidWave2 {
+  position: absolute;
+  left: 0; width: 200%; 
+  background-color: inherit; 
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 10' preserveAspectRatio='none'%3E%3Cpath d='M0,5 Q12.5,0 25,5 T50,5 L50,10 L0,10 Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 10' preserveAspectRatio='none'%3E%3Cpath d='M0,5 Q12.5,0 25,5 T50,5 L50,10 L0,10 Z'/%3E%3C/svg%3E");
+  -webkit-mask-size: 50px 100%;
+  mask-size: 50px 100%;
+}
+
+.liquidWave1 {
+  top: -8px; height: 10px;
+  animation: waveMove 2s linear infinite;
+}
+
+.liquidWave2 {
+  top: -12px; height: 14px;
+  opacity: 0.4;
+  animation: waveMove 3s linear infinite reverse; 
+}
+
+@keyframes waveMove {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50px); }
+}
+
+/* Angka Nilai di Dalam Tabung */
+.barValue {
+  position: absolute;
+  bottom: 10px; left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  font-weight: 900;
+  font-size: 1rem;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+  z-index: 10;
+}
+
+.barLabel {
+  font-weight: 800; color: #64748b; font-size: 0.95rem; transition: all 0.3s ease;
+}
+.barItem:hover .barLabel { color: #0b7a51; transform: scale(1.1); }
+
+/* =========================================
+   5. FOOTER (PANEL KONTROL)
+========================================= */
+.footerHeader { display: flex; align-items: center; gap: 10px; margin-bottom: 1.2rem; }
+.panelLed { width: 12px; height: 12px; border-radius: 50%; background-color: #34d399; box-shadow: 0 0 10px #34d399; animation: blink 2s infinite; }
+.footerTitle { font-size: 1.1rem; font-weight: 900; color: #020617; margin: 0; }
+
+.scaleGrid {
+  display: flex; width: 100%; border-radius: 10px; overflow: hidden; 
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1);
+}
+.scaleBox {
+  flex: 1; padding: 1.5rem 10px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: white; transition: transform 0.3s ease; position: relative;
+}
+.scaleBox:hover { transform: translateY(-5px); z-index: 5; }
+.scaleBox strong { font-size: 1.4rem; font-weight: 900; }
+.scaleBox span { font-size: 0.75rem; font-weight: 700; margin-top: 4px; }
+
+.bgGray { background-color: #475569; } 
+.bgRed { background-color: #ef4444; }
+.bgYellow { background-color: #eab308; }
+.bgBlue { background-color: #3b82f6; }
+.bgGreen { background-color: #10b981; }
+.bgBlack { background-color: #020617; }
+
+/* =========================================
+   RESPONSIF (ISPU SECTION)
+========================================= */
+@media (max-width: 900px) {
+  .section { padding: 3rem 0 4rem 0; }
+  .gridContent { grid-template-columns: 1fr; gap: 1.5rem; }
+  
+  /* Kategori Legenda di HP */
+  .legendArea { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .legendBox { font-size: 0.65rem; padding: 6px; flex: 1 1 28%; border-width: 1px;}
+  .activeLegend { transform: scale(1.05) translateX(0); }
+  .legendLabel { display: none; } 
+  
+  /* Judul & Banner */
+  .shimmerText { font-size: 1.5rem; line-height: 1.3;}
+  .header p { font-size: 0.8rem; }
+  .statusBanner { font-size: 0.85rem; padding: 1rem; flex-direction: column; text-align: center; gap: 5px; min-height: auto;}
+
+  /* Tabung ISPU di HP: Dibuat Scroll Horizontal (Bisa digeser) agar tidak tergencet */
+  .chartArea { 
+    height: 220px; 
+    overflow-x: auto; 
+    padding-bottom: 20px; 
+    justify-content: flex-start; 
+    gap: 20px; 
+  }
+  .chartArea::-webkit-scrollbar { height: 5px; }
+  .chartArea::-webkit-scrollbar-thumb { background: #34d399; border-radius: 10px; }
+  
+  .glassTube { width: 35px; height: 160px; flex-shrink: 0;}
+  .barValue { font-size: 0.8rem; bottom: 5px;}
+  .barLabel { font-size: 0.8rem; }
+
+  /* Skala Footer */
+  .footerHeader { flex-direction: column; text-align: center; gap: 5px; }
+  .footerTitle { font-size: 0.95rem; }
+  .scaleGrid { flex-direction: column; border-radius: 10px; }
+  .scaleBox { padding: 0.8rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); flex-direction: row; justify-content: space-between; align-items: center; }
+  .scaleBox strong { font-size: 1rem; }
+  .scaleBox span { font-size: 0.7rem; margin-top: 0; text-align: right;}
+}
+
+
+/* =========================================================
+   PERBAIKAN BUG DARK MODE
+========================================================= */
+
+:global([data-theme='dark']) .section {
+  background-color: #020617; 
+}
+
+:global([data-theme='dark']) .shimmerText {
+  background: linear-gradient(to right, #f1f5f9 20%, #94a3b8 40%, #f1f5f9 60%, #f1f5f9 80%);
+  background-size: 200% auto; background-clip: text; -webkit-background-clip: text;
+}
+
+:global([data-theme='dark']) .footerTitle,
+:global([data-theme='dark']) .legendLabel,
+:global([data-theme='dark']) .statusBanner p {
+  color: #f1f5f9 !important;
+}
+
+:global([data-theme='dark']) .bgYellow strong,
+:global([data-theme='dark']) .bgYellow span {
+  color: #111 !important; 
+}
+:global([data-theme='dark']) .bgYellow.activeLegend {
+  color: #111 !important;
+}
+
+:global([data-theme='dark']) .header p,
+:global([data-theme='dark']) .barLabel,
+:global([data-theme='dark']) .cursor {
+  color: #94a3b8 !important;
+}
+
+/* Tabung Kaca Gelap di Malam Hari */
+:global([data-theme='dark']) .glassTube {
+  background-color: rgba(30, 41, 59, 0.5);
+  border-color: rgba(255,255,255,0.1);
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.6), 0 5px 15px rgba(0,0,0,0.3);
+}
+
+:global([data-theme='dark']) .barItem:hover .barLabel {
+  color: #34d399 !important;
+}

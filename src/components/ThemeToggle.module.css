@@ -1,0 +1,96 @@
+/* src/components/ThemeToggle.module.css */
+
+/* Wadah Utama (Label) */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 54px;  /* Lebar saklar */
+  height: 28px; /* Tinggi saklar */
+  margin-left: 10px;
+}
+
+/* Sembunyikan Checkbox Asli (Input HTML) */
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* Jalur/Track (Background) */
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #cbd5e1; /* Warna track saat Light Mode (Abu terang) */
+  transition: .4s;
+  border-radius: 34px;
+  border: 1px solid #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5px;
+  overflow: hidden;
+}
+
+/* Ikon Background (Matahari & Bulan di dalam track) */
+/* Ini hiasan statis di background agar terlihat estetik */
+.iconTrack {
+  font-size: 14px;
+  z-index: 1;
+  transition: 0.4s;
+}
+
+/* Bola Putih yang Bergerak (Thumb) */
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  z-index: 2; /* Di atas ikon track */
+}
+
+/* --- STATE SAAT DARK MODE (CHECKED) --- */
+
+/* Ubah warna background track jadi biru gelap */
+.switch input:checked + .slider {
+  background-color: #0f172a; 
+  border-color: #334155;
+}
+
+/* Geser bola ke kanan */
+.switch input:checked + .slider:before {
+  transform: translateX(26px); /* Jarak geser */
+  background-color: #fbbf24; /* Ubah bola jadi kuning (seperti bulan) saat gelap */
+}
+
+/* Efek Hover */
+.slider:hover {
+  box-shadow: 0 0 5px rgba(0,0,0,0.2);
+}
+
+/* =========================================
+   RESPONSIVE MOBILE (THEME TOGGLE)
+========================================= */
+@media (max-width: 768px) {
+  .switch {
+    width: 48px; /* Sedikit dikecilkan di HP */
+    height: 26px;
+    margin-left: 5px;
+  }
+  .slider:before {
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+  }
+  .switch input:checked + .slider:before {
+    transform: translateX(22px); /* Sesuaikan jarak geser dengan lebar baru */
+  }
+  .iconTrack { font-size: 12px; }
+}
